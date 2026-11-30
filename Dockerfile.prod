@@ -22,6 +22,10 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH" \
     MODEL_PATH=/app/model.joblib
 
+# The pipeline stamps the image with the commit it was built from (shown by /health)
+ARG GIT_SHA=dev
+ENV GIT_SHA=$GIT_SHA
+
 # Security fixes newer than the base image (Trivy: CVE-2026-124851 in libzstd1)
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
